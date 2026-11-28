@@ -1,4 +1,4 @@
-import { data, useParams } from "react-router"
+import { useParams, Navigate } from "react-router"
 import { useEffect, useState } from "react"
 import { API_URL } from "../../api"
 import { SLUG } from "../../api"
@@ -6,6 +6,8 @@ import NotFound from "../404/404"
 import ArtistTitle from "./components/artist-title"
 import ArtistForm from "./components/artist-form"
 import VolverButton from "./components/volver"
+import DeleteIcon from "../../assets/delete.svg"
+import ArtistList from '../artists-list/artist-list'
 
 export default function ArtistDetail() {
     const { id } = useParams()
@@ -14,6 +16,7 @@ export default function ArtistDetail() {
     const [error, setError] = useState(null)
     const [albums, setAlbums] = useState([])
     const [totalAlbums, setTotalAlbums] = useState(0)
+    const [artistaEliminado, setArtistaEliminado] = useState(false)
 
 
 
@@ -60,6 +63,8 @@ export default function ArtistDetail() {
     }
 
 
+
+
     useEffect(() => {
         if (loading === false) {
             if (artist.discogs_id) {
@@ -78,15 +83,53 @@ export default function ArtistDetail() {
 
 
 
+    function ActivarEliminacion() {
+
+        const confirmar = confirm(`¿Quieres eliminar a ${artist.name}?`)
+        if (confirmar === true) {
+
+            async function eliminarArtista() {
+                const response = await fetch(`${API_URL}/api/v1/${SLUG}/artists/${id}/`, {
+                    method: 'Delete',
+                })
+
+                if (response.ok) {
+                    setArtistaEliminado(true)
+                }
+
+            }
+
+
+            eliminarArtista()
+
+
+        }
+
+
+
+        console.log(confirmar)
+
+    }
+
+
+
+
+
     if (loading) return <p>Cargando...</p>
 
     if (error) return <NotFound mensaje={error} />
+
+
+    if (artistaEliminado) return <Navigate to="/artists/" />
     return (
 
         <section className="flex flex-col justify-center items-center py-28  gap-12">
             <VolverButton />
             <ArtistTitle artist={artist} />
             <ArtistForm artist={artist} cargar={cargar} />
+
+
+            <button className="text-red-500 font-bold text-xl flex gap-2" onClick={() => ActivarEliminacion()}>Eliminar Artista <img className="w-5" src={DeleteIcon} alt="" /></button>
 
             <div className="w-full max-w-160">
                 <hr className="border-none h-px bg-gray-300" />

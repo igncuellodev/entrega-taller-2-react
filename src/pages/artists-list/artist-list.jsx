@@ -35,7 +35,7 @@ export default function ArtistList() {
     )
     if (error) return <NotFound mensaje={error} />
     return (
-        <section className="full-section pt-28">
+        <section className="full-section pt-28 mb-10">
             <div className="flex flex-col items-center justify-center">
                 <h1 className="text-4xl font-bold mb-6">Artistas</h1>
                 <div className="flex gap-2 mb-10">
@@ -43,11 +43,6 @@ export default function ArtistList() {
                 </div>
             </div>
             <ListaArtistas artists={artists} />
-
-
-
-
-
 
         </section>
 
