@@ -1,0 +1,31 @@
+@import url('https://fonts.googleapis.com/css2?family=Google+Sans:ital,opsz,wght@0,17..18,400..700;1,17..18,400..700&display=swap');
+@import "tailwindcss";
+
+
+*{
+    font-family: "Google Sans";
+    box-sizing: border-box;
+}
+
+
+@theme{
+    --color-primary: #1580E6;
+}
+
+
+@utility full-section{
+    @apply h-fit w-full flex justify-center items-center flex-col
+}
+
+@utility link-style{
+    @apply text-primary font-bold underline
+}
+
+
+@utility form-wrapper{
+    @apply w-full max-w-125 shadow-xl p-10 rounded-3xl
+}
+
+@utility form-input{
+    @apply border py-2.5 px-4 w-full rounded-lg border-gray-300
+}
