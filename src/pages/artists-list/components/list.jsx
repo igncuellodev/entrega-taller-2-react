@@ -26,9 +26,9 @@ export default function ListaArtistas({ artists }) {
                             <td className="p-6"><img className="w-16 rounded-xl" src={artist.image ? artist.image : placeholder} alt="" /></td>
                             <td><Link to={`/artists/${artist.id}`} className="link-style">{artist.name}</Link></td>
                             <td>{artist.genre}</td>
-                            <td><a href={artist.website} target="_blank" className="link-style">Sitio Web</a></td>
-                            <td><a href={artist.facebook} target="_blank" className="link-style">Facebook</a></td>
-                            <td><a href={artist.x} target="_blank" className="link-style">X</a></td>
+                            <td>{artist.website ? <a href={artist.website} target="_blank" className="link-style">Sitio Web</a> : ""}</td>
+                            <td>{artist.facebook ? <a href={artist.facebook} target="_blank" className="link-style">Facebook</a> : ""}</td>
+                            <td>{artist.x ? <a href={artist.x} target="_blank" className="link-style">X</a> : ""}</td>
                             <td>{artist.discogs_id}</td>
                         </tr>
                     ))}

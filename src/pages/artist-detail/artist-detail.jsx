@@ -115,7 +115,12 @@ export default function ArtistDetail() {
 
 
 
-    if (loading) return <p>Cargando...</p>
+    if (loading) return (
+        <section className="w-full h-screen flex flex-col items-center gap-4 justify-center">
+            <p className="text-4xl font-bold">Cargando artista...</p>
+            <p className="text-2xl text-gray-400">Por favor espere</p>
+        </section>
+    )
 
     if (error) return <NotFound mensaje={error} />
 
