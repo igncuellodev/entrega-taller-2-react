@@ -134,7 +134,7 @@ export default function ArtistDetail() {
             <ArtistForm artist={artist} cargar={cargar} />
 
 
-            <button className="text-red-500 font-bold text-xl flex gap-2" onClick={() => ActivarEliminacion()}>Eliminar Artista <img className="w-5" src={DeleteIcon} alt="" /></button>
+            <button className="text-red-500 font-bold text-xl flex gap-2 transition ease-in hover:scale-105 hover:cursor-pointer hover:opacity-50" onClick={() => ActivarEliminacion()}>Eliminar Artista <img className="w-5" src={DeleteIcon} alt="" /></button>
 
             <div className="w-full max-w-160">
                 <hr className="border-none h-px bg-gray-300" />
@@ -171,7 +171,7 @@ export default function ArtistDetail() {
 
 
 
-                    </section> : <p>Agrega discogs_id para ver los álbumes</p>}
+                    </section> : <p className="mt-4">Agrega discogs_id para ver los álbumes</p>}
 
             </div>
         </section >
